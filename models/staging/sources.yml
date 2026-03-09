@@ -1,0 +1,134 @@
+version: 2
+
+sources:
+  - name: lendingclub
+    description: >
+      Raw Lending Club loan data loaded from the official Lending Club
+      loan statistics dataset. Contains all accepted loan applications
+      including loan details, borrower information, and repayment history.
+    schema: raw
+    tables:
+      - name: loan_applications
+        description: >
+          One row per accepted loan application. Includes loan amount,
+          interest rate, loan grade, borrower employment and income details,
+          loan purpose, and repayment status.
+        columns:
+          - name: id
+            description: Unique identifier assigned to each loan listing.
+          - name: loan_amnt
+            description: >
+              The total loan amount applied for by the borrower. If the
+              credit department reduced the loan amount, this field reflects
+              the final approved amount.
+          - name: funded_amnt
+            description: >
+              The total amount committed to the loan at the time the listing
+              was funded.
+          - name: term
+            description: >
+              The number of payments on the loan. Values can be either
+              36 months or 60 months.
+          - name: int_rate
+            description: >
+              The interest rate charged on the loan, expressed as a percentage.
+          - name: installment
+            description: >
+              The monthly payment amount owed by the borrower if the loan
+              is funded.
+          - name: grade
+            description: >
+              Lending Club assigned loan grade from A (lowest risk) to
+              G (highest risk), based on the borrower's credit profile.
+          - name: sub_grade
+            description: >
+              Lending Club assigned loan sub-grade within the grade bucket
+              (e.g., A1, A2, B3, C5).
+          - name: emp_title
+            description: >
+              The job title supplied by the borrower when applying for
+              the loan.
+          - name: emp_length
+            description: >
+              Employment length in years. Possible values range from
+              0 years to 10+ years.
+          - name: home_ownership
+            description: >
+              The home ownership status provided by the borrower during
+              registration (OWN, MORTGAGE, RENT, OTHER, NONE, ANY).
+          - name: annual_inc
+            description: >
+              The self-reported annual income provided by the borrower
+              during registration.
+          - name: verification_status
+            description: >
+              Indicates whether the borrower's income was verified by
+              Lending Club (Verified, Source Verified, Not Verified).
+          - name: issue_d
+            description: >
+              The month and year the loan was funded, stored as a string
+              in MMM-YYYY format (e.g., Jan-2015).
+          - name: loan_status
+            description: >
+              Current status of the loan (e.g., Current, Fully Paid,
+              Charged Off, Default, Late (31-120 days), etc.).
+          - name: purpose
+            description: >
+              A category provided by the borrower for the loan request
+              (e.g., debt_consolidation, credit_card, home_improvement).
+          - name: addr_state
+            description: >
+              The two-letter US state abbreviation provided by the borrower
+              in the loan application.
+          - name: dti
+            description: >
+              Debt-to-income ratio: the borrower's total monthly debt
+              payments divided by their self-reported monthly income,
+              excluding the mortgage and the requested Lending Club loan.
+          - name: delinq_2yrs
+            description: >
+              The number of 30+ day delinquencies in the borrower's credit
+              file for the past 2 years.
+          - name: earliest_cr_line
+            description: >
+              The month and year the borrower's earliest reported credit
+              line was opened.
+          - name: open_acc
+            description: >
+              The number of open credit lines in the borrower's credit file.
+          - name: pub_rec
+            description: >
+              Number of derogatory public records on the borrower's credit file.
+          - name: revol_bal
+            description: >
+              Total credit revolving balance outstanding on the borrower's
+              credit file.
+          - name: revol_util
+            description: >
+              Revolving line utilization rate: the amount of credit the
+              borrower is using relative to all available revolving credit.
+          - name: total_acc
+            description: >
+              The total number of credit lines currently in the borrower's
+              credit file.
+          - name: total_pymnt
+            description: >
+              Total payment received to date for the funded amount of
+              the loan.
+          - name: total_rec_prncp
+            description: >
+              Principal amount received to date by the lender.
+          - name: total_rec_int
+            description: >
+              Interest amount received to date by the lender.
+          - name: recoveries
+            description: >
+              Post charge-off gross recovery amount collected from the
+              borrower after the loan was charged off.
+          - name: last_pymnt_amnt
+            description: >
+              Last total payment amount received from the borrower.
+          - name: last_pymnt_d
+            description: >
+              The month and year the last payment was received, stored
+              as a string in MMM-YYYY format.

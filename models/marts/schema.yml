@@ -1,0 +1,129 @@
+version: 2
+
+models:
+  - name: int_loans_with_payment_metrics
+    description: >
+      Intermediate model enriching each staged loan with derived repayment
+      status flags and financial performance metrics. Serves as the single
+      source of truth for loan-level metrics consumed by all mart models.
+    columns:
+      - name: loan_id
+        description: Unique identifier for each loan listing.
+        tests:
+          - unique
+          - not_null
+
+      - name: repayment_outcome_category
+        description: >
+          Simplified categorization of the loan's repayment status:
+          fully_paid, charged_off, defaulted, late, current, or other.
+        tests:
+          - not_null
+          - accepted_values:
+              values:
+                - fully_paid
+                - charged_off
+                - defaulted
+                - late
+                - current
+                - other
+
+      - name: is_fully_paid
+        description: True when the loan has been completely repaid by the borrower.
+
+      - name: is_charged_off
+        description: >
+          True when the loan has been written off as a loss by the lender
+          due to extended non-payment.
+
+      - name: is_late
+        description: True when the borrower has a past-due payment.
+
+      - name: principal_repayment_ratio
+        description: >
+          Fraction of the funded loan amount that has been repaid as principal,
+          expressed as a decimal between 0.0 and 1.0.
+
+      - name: net_return_amount
+        description: >
+          Net financial return on the loan: total interest received plus
+          any post-charge-off recoveries, minus unrecovered principal.
+
+      - name: outstanding_principal_balance
+        description: >
+          The remaining principal amount still owed by the borrower.
+
+      - name: years_since_loan_issuance
+        description: >
+          Number of full years elapsed since the loan was issued.
+          Used for vintage and cohort analysis.
+
+      - name: borrower_credit_history_length_years
+        description: >
+          Number of years between the borrower's earliest credit line and
+          the loan issue date. Represents the borrower's credit history
+          length at the time of application.
+
+  - name: loans_summary_by_grade
+    description: >
+      Portfolio-level performance summary aggregated by Lending Club risk grade.
+      Each row represents one risk grade (A through G) and contains loan volume,
+      interest rate, charge-off, and return metrics for that grade.
+    columns:
+      - name: loan_risk_grade
+        description: Lending Club risk grade (A through G).
+        tests:
+          - unique
+          - not_null
+          - accepted_values:
+              values: ['A', 'B', 'C', 'D', 'E', 'F', 'G']
+
+      - name: total_loans_count
+        description: Total number of loans issued in this risk grade.
+        tests:
+          - not_null
+
+      - name: total_funded_amount
+        description: Sum of funded loan amounts across all loans in this grade.
+
+      - name: average_funded_amount
+        description: Mean funded loan amount across all loans in this grade.
+
+      - name: average_interest_rate_pct
+        description: Mean annual interest rate for loans in this grade.
+
+      - name: average_loan_term_months
+        description: Mean loan term (in months) for loans in this grade.
+
+      - name: average_debt_to_income_ratio
+        description: >
+          Mean borrower debt-to-income ratio for loans in this grade.
+
+      - name: fully_paid_loans_count
+        description: Number of loans in this grade that have been fully repaid.
+
+      - name: charged_off_loans_count
+        description: Number of loans in this grade that have been charged off.
+
+      - name: late_loans_count
+        description: Number of loans in this grade that currently have late payments.
+
+      - name: charge_off_rate
+        description: >
+          Fraction of loans in this grade that were charged off,
+          expressed as a decimal between 0.0 and 1.0.
+
+      - name: average_chargeoff_recovery_amount
+        description: >
+          Mean post-charge-off recovery amount for charged-off loans
+          in this grade.
+
+      - name: average_net_return_per_loan
+        description: >
+          Mean net financial return per loan in this grade, after
+          accounting for unrecovered principal.
+
+      - name: average_principal_repayment_ratio
+        description: >
+          Mean fraction of funded principal repaid across all loans
+          in this grade.
