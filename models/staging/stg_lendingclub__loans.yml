@@ -1,0 +1,145 @@
+version: 2
+
+models:
+  - name: stg_lendingclub__loans
+    description: >
+      Staged and lightly transformed Lending Club loan application records.
+      Raw column names are renamed to follow descriptive conventions, date
+      strings are parsed into proper date types, and percentage strings
+      are cast to numeric values.
+    columns:
+      - name: loan_id
+        description: Unique identifier for each loan listing.
+        tests:
+          - unique
+          - not_null
+
+      - name: requested_loan_amount
+        description: >
+          Total loan amount requested by the borrower. May differ from
+          funded_loan_amount if the credit department reduced the approved amount.
+        tests:
+          - not_null
+
+      - name: funded_loan_amount
+        description: >
+          The total amount committed to the loan at the time the listing
+          was funded.
+
+      - name: loan_term_months
+        description: >
+          Duration of the loan in months (36 or 60).
+        tests:
+          - accepted_values:
+              values: [36, 60]
+
+      - name: annual_interest_rate_pct
+        description: >
+          Annual interest rate charged on the loan as a decimal percentage
+          (e.g., 10.65 represents 10.65%).
+
+      - name: monthly_installment_amount
+        description: >
+          Fixed monthly payment amount owed by the borrower.
+
+      - name: loan_risk_grade
+        description: >
+          Lending Club's risk grade for the loan, from A (lowest risk)
+          to G (highest risk).
+        tests:
+          - accepted_values:
+              values: ['A', 'B', 'C', 'D', 'E', 'F', 'G']
+
+      - name: loan_risk_sub_grade
+        description: >
+          Lending Club's risk sub-grade within the grade bucket
+          (e.g., A1 through A5, B1 through B5).
+
+      - name: borrower_employment_title
+        description: Job title provided by the borrower during the application.
+
+      - name: borrower_employment_length
+        description: >
+          Number of years the borrower has been employed in their current role.
+
+      - name: borrower_home_ownership_status
+        description: >
+          Home ownership status reported by the borrower
+          (OWN, MORTGAGE, RENT, OTHER, NONE, ANY).
+
+      - name: borrower_annual_income
+        description: Self-reported annual income of the borrower in USD.
+
+      - name: income_verification_status
+        description: >
+          Whether and how Lending Club verified the borrower's income
+          (Verified, Source Verified, Not Verified).
+
+      - name: borrower_debt_to_income_ratio
+        description: >
+          Ratio of the borrower's total monthly debt payments to their
+          monthly income, expressed as a percentage.
+
+      - name: delinquencies_in_last_2_years
+        description: >
+          Number of 30+ day delinquencies reported in the borrower's
+          credit file over the last 2 years.
+
+      - name: public_derogatory_records_count
+        description: >
+          Number of derogatory public records (e.g., bankruptcies,
+          tax liens) on the borrower's credit file.
+
+      - name: open_credit_lines_count
+        description: Number of open credit lines in the borrower's credit file.
+
+      - name: total_credit_lines_count
+        description: Total number of credit lines in the borrower's credit file.
+
+      - name: revolving_credit_balance
+        description: >
+          Total outstanding revolving credit balance across all accounts.
+
+      - name: revolving_credit_utilization_pct
+        description: >
+          Percentage of available revolving credit currently being used.
+
+      - name: loan_purpose_category
+        description: >
+          Borrower-selected category describing the primary purpose of
+          the loan (e.g., debt_consolidation, credit_card, home_improvement).
+
+      - name: borrower_state_code
+        description: Two-letter US state code from the borrower's application.
+
+      - name: current_loan_status
+        description: >
+          Current repayment status of the loan (e.g., Current, Fully Paid,
+          Charged Off, Default, Late).
+
+      - name: loan_issue_date
+        description: The calendar date on which the loan was issued and funded.
+
+      - name: earliest_credit_line_date
+        description: >
+          The date the borrower's earliest credit line was opened,
+          used as a proxy for credit history length.
+
+      - name: last_payment_date
+        description: The calendar date on which the most recent payment was received.
+
+      - name: total_payment_received
+        description: Total payment received from the borrower to date.
+
+      - name: total_principal_received
+        description: Total principal repaid by the borrower to date.
+
+      - name: total_interest_received
+        description: Total interest collected from the borrower to date.
+
+      - name: post_chargeoff_recovery_amount
+        description: >
+          Amount recovered from the borrower after the loan was charged off.
+
+      - name: last_payment_amount
+        description: Dollar amount of the most recent payment received.
